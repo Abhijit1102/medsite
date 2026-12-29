@@ -3,8 +3,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BadgeCheck, CalendarClock, GraduationCap, Stethoscope } from "lucide-react";
 import { PickButton } from "@/components/booking/pick-button";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { addDays, BOOKING_DAYS, zonedNow } from "@/lib/booking/slots";
 import { cn } from "@/lib/utils/cn";
 import { DAY_NAMES, money, time12 } from "@/lib/utils/format";
@@ -37,40 +35,53 @@ export function DoctorDirectory({ departments, doctors, currency, timezone, prof
             className={cn("rounded-full border px-4 py-2 text-sm font-medium transition-colors", active === d.id ? "border-brand bg-brand text-brand-fg" : "border-line bg-surface text-ink hover:border-brand/40 hover:text-brand")}>{d.name}</button>
         ))}
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((p) => (
-          <Card key={p.id} className="group flex flex-col overflow-hidden transition-shadow hover:shadow-md">
+          <article key={p.id} className="group flex flex-col overflow-hidden rounded-card border border-line bg-surface transition-shadow duration-200 hover:shadow-[0_12px_40px_-18px_rgb(18_40_63/0.18)]">
             <div className="relative">
-              <Portrait person={p} className="aspect-[4/5] w-full rounded-card" />
+              <Portrait person={p} className="aspect-[4/5] w-full" />
               <div className="absolute left-3 top-3">
-                <Badge variant="secondary" className="bg-surface/90 text-ink shadow-sm backdrop-blur">
-                  <span className="size-2 rounded-full bg-green-500" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/92 px-2.5 py-1 text-xs font-medium text-ink shadow-sm backdrop-blur-sm">
+                  <span className="size-1.5 rounded-full bg-brand" aria-hidden />
                   Accepting patients
-                </Badge>
+                </span>
               </div>
             </div>
-            <div className="flex flex-1 flex-col gap-2 p-4">
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-lg font-semibold leading-snug">{p.name}</h3>
+            <div className="flex flex-1 flex-col p-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-heading text-xl leading-snug text-ink">{p.name}</h3>
+                  <p className="mt-0.5 text-sm font-medium text-brand">{p.specialty}</p>
+                </div>
                 <BadgeCheck className="mt-1 size-5 shrink-0 text-brand" aria-hidden />
               </div>
-              <p className="text-sm font-medium text-brand">{p.specialty}</p>
-              <div className="space-y-1.5 text-sm text-muted-foreground">
-                <p className="flex items-center gap-2"><GraduationCap className="size-4 shrink-0" aria-hidden />{p.qualifications} · {p.experienceYears} yrs exp</p>
-                <p className="flex items-center gap-2"><Stethoscope className="size-4 shrink-0" aria-hidden />Reg. {p.registration}</p>
+              <dl className="mt-4 space-y-2 text-sm text-muted-foreground">
+                <div className="flex items-start gap-2">
+                  <GraduationCap className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+                  <span>{p.qualifications}<span className="mx-1 text-line">·</span>{p.experienceYears} yrs</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <Stethoscope className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+                  <span>Reg. {p.registration}</span>
+                </div>
                 {mounted && nextAvailable(p, timezone) ? (
-                  <p className="flex items-center gap-2"><CalendarClock className="size-4 shrink-0 text-brand" aria-hidden />Next available <strong className="font-medium text-ink">{nextAvailable(p, timezone)}</strong></p>
+                  <div className="flex items-start gap-2">
+                    <CalendarClock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden />
+                    <span>Next available <strong className="font-semibold text-ink">{nextAvailable(p, timezone)}</strong></span>
+                  </div>
                 ) : null}
-              </div>
-              <div className="mt-1 flex items-center justify-between border-t border-line pt-3">
-                <p className="text-sm text-muted-foreground">From <strong className="text-base font-semibold text-ink">{money(Math.min(...p.consultationTypes.map((c) => c.fee)), currency)}</strong></p>
+              </dl>
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-line pt-4 mt-5">
+                <div className="text-sm text-muted-foreground">
+                  From <strong className="block text-lg font-semibold text-ink">{money(Math.min(...p.consultationTypes.map((c) => c.fee)), currency)}</strong>
+                </div>
                 <PickButton practitionerId={p.id} />
               </div>
               {profileBaseHref && (
                 <Link href={`${profileBaseHref}/${p.id}`} className="text-sm font-medium text-brand hover:underline">View full profile →</Link>
               )}
             </div>
-          </Card>
+          </article>
         ))}
       </div>
     </>

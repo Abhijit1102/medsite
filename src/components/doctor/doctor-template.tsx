@@ -103,19 +103,20 @@ export function DoctorTemplate({ site, practitioner }: { site: Site; practitione
     <SiteShell site={site} nav={nav} bookingHref={bookingHref}>
       {!site.isDemo && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schemaJson }} />}
 
-      <section id="profile" className="relative overflow-hidden bg-[radial-gradient(circle_at_78%_22%,#dcfce7_0%,#f7fcf8_48%,#ffffff_100%)] dark:bg-[radial-gradient(circle_at_78%_22%,#14532d_0%,#0d2115_48%,#07140b_100%)]">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 md:grid-cols-[1.25fr_0.75fr] md:py-20">
+      <section id="profile" className="bg-page">
+        <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-14 md:grid-cols-[7fr_5fr] md:py-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface px-3 py-1 text-sm font-medium text-brand">
-              <Stethoscope className="size-4" aria-hidden />{profile?.professionalTitle || doctor.specialty}
+            <div className="h-px w-12 bg-gold" aria-hidden />
+            <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-ink">
+              <Stethoscope className="size-4 text-brand" aria-hidden />{profile?.professionalTitle || doctor.specialty}
             </p>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight tracking-tight md:text-6xl">{doctor.name}</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{site.tagline}</p>
+            <h1 className="mt-4 font-heading text-4xl font-medium leading-[1.08] tracking-[-0.01em] text-ink md:text-6xl">{doctor.name}</h1>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">{site.tagline}</p>
             <div className="mt-5 flex flex-wrap gap-2">
-              {specialties.map((specialty) => <span key={specialty} className="rounded-full bg-brand-soft px-3 py-1 text-sm text-brand">{specialty}</span>)}
-              {profile?.subspecialties?.map((specialty) => <span key={specialty} className="rounded-full border border-line bg-surface px-3 py-1 text-sm text-muted-foreground">{specialty}</span>)}
+              {specialties.map((specialty) => <span key={specialty} className="rounded-full bg-brand-soft px-3 py-1 text-sm font-medium text-brand">{specialty}</span>)}
+              {profile?.subspecialties?.map((specialty) => <span key={specialty} className="rounded-full border border-line bg-surface px-3 py-1 text-sm font-medium text-muted-foreground">{specialty}</span>)}
             </div>
-            <div className="mt-6 grid max-w-xl gap-3 text-sm sm:grid-cols-2">
+            <div className="mt-7 grid max-w-xl gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
               <p className="flex items-center gap-2"><BriefcaseMedical className="size-4 text-brand" aria-hidden />{doctor.experienceYears} years of experience</p>
               <p className="flex items-center gap-2"><MapPin className="size-4 text-brand" aria-hidden />{affiliations[0] || site.name}</p>
               <p className="flex items-center gap-2"><GraduationCap className="size-4 text-brand" aria-hidden />{doctor.qualifications || "Qualifications not provided"}</p>
@@ -123,10 +124,10 @@ export function DoctorTemplate({ site, practitioner }: { site: Site; practitione
             </div>
             <CtaRow site={site} bookingHref={bookingHref} className="mt-8" />
           </div>
-          <div className="mx-auto w-full max-w-sm">
-            <Portrait person={doctor} eager className="aspect-[4/5] w-full rounded-b-[2rem] rounded-t-[12rem] border-8 border-white object-cover shadow-[0_24px_70px_rgb(20_50_37/0.14)]" />
-            <div className="mt-4 rounded-2xl border border-line bg-surface/90 p-4 shadow-sm">
-              <p className="font-semibold">{site.name}</p>
+          <div className="mx-auto w-full max-w-sm md:justify-self-end">
+            <Portrait person={doctor} eager className="aspect-[4/5] w-full rounded-b-none rounded-t-[10rem] border border-line bg-surface object-cover" />
+            <div className="mt-4 rounded-card border border-line bg-surface p-4">
+              <p className="font-semibold text-ink">{site.name}</p>
               <p className="mt-1 text-sm text-muted-foreground">{site.address}</p>
               {profile?.languages?.length ? <p className="mt-3 flex items-center gap-2 text-sm"><Languages className="size-4 text-brand" aria-hidden />{profile.languages.join(" · ")}</p> : null}
             </div>
