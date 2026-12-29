@@ -35,7 +35,7 @@ export function Dashboard({ site, sites, preview, appointments, messages, events
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
         <header className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm sm:px-6">
           <span className="flex size-12 items-center justify-center rounded-2xl bg-brand text-brand-fg shadow-sm">
-            <span className="text-2xl font-semibold leading-none">+</span>
+            <img src="/dashboard/icon.svg" alt="" aria-hidden="true" className="size-12 rounded-2xl" />
           </span>
           <div className="mr-auto min-w-48">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">Practice workspace</p>
